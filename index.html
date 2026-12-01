@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台股上市策略儀表板 — 2026-11-30</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --panel: #ffffff;
+    --panel-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --up: #dc2626;
+    --up-bg: #fef2f2;
+    --down: #059669;
+    --down-bg: #ecfdf5;
+    --gold: #b45309;
+    --gold-bg: #fef3c7;
+    --accent: #2563eb;
+    --accent-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 22px;
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .container { max-width: 1260px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid var(--border);
+  }
+  h1 { margin: 0; font-size: 1.48rem; font-weight: 700; color: #0f172a; }
+  .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; color: var(--muted);
+  }
+  .pill strong { color: var(--text); }
+
+  .quarter-banner {
+    padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    margin-bottom: 16px; border: 1px solid var(--border); background: var(--panel);
+    color: var(--muted);
+  }
+  .quarter-banner.warn {
+    background: #fffbeb; border-color: #fcd34d; color: #92400e;
+  }
+
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px 18px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .kpi-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+  .kpi-val { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  .grid-2 {
+    display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; margin-bottom: 18px;
+  }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .panel-title {
+    font-size: 1rem; font-weight: 600; margin: 0 0 14px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .panel-title small { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+
+  /* Industry Chart */
+  .ind-list { display: flex; flex-direction: column; gap: 8px; }
+  .ind-row {
+    display: grid; grid-template-columns: 115px 1fr 115px; align-items: center; gap: 10px;
+    cursor: pointer; padding: 5px 8px; border-radius: 8px; transition: background 0.15s;
+  }
+  .ind-row:hover, .ind-row.active { background: var(--accent-bg); }
+  .ind-row.active { outline: 1px solid var(--accent); }
+  .ind-name { font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  .ind-bar-wrap { background: #e2e8f0; height: 11px; border-radius: 999px; overflow: hidden; }
+  .ind-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #6366f1); }
+  .ind-stat { font-size: 0.78rem; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Institutional Macro Panel */
+  .macro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .macro-box {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+  }
+  .macro-box .m-lbl { font-size: 0.78rem; color: var(--muted); }
+  .macro-box .m-val { font-size: 1.15rem; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .macro-box .m-sub { font-size: 0.76rem; color: var(--muted); }
+  .sync-box {
+    background: var(--accent-bg); border: 1px solid #bfdbfe; color: #1e40af;
+    border-radius: 10px; padding: 10px 13px; font-size: 0.85rem; font-weight: 600;
+  }
+
+  /* Toolbar & Table */
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .tabs { display: flex; gap: 8px; }
+  .tab-btn {
+    background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 600;
+  }
+  .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  input[type="text"] {
+    background: #ffffff; border: 1px solid #cbd5e1; color: var(--text);
+    border-radius: 8px; padding: 7px 10px; font-size: 0.88rem; outline: none;
+  }
+  input[type="text"]:focus { border-color: var(--accent); }
+  .chk-label { display: flex; align-items: center; gap: 5px; font-size: 0.83rem; color: var(--text); cursor: pointer; }
+  .reset-btn {
+    background: #ffffff; color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+  }
+  .reset-btn:hover { color: var(--text); border-color: #94a3b8; }
+
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+  thead th {
+    background: #f8fafc; color: var(--muted); font-weight: 600; text-align: right;
+    padding: 10px 11px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none;
+    white-space: nowrap;
+  }
+  thead th:nth-child(1) { text-align: center; }
+  thead th:nth-child(2) { text-align: left; }
+  thead th:hover { color: var(--text); }
+  tbody tr { border-bottom: 1px solid #f1f5f9; transition: background 0.12s; }
+  tbody tr:hover { background: #f8fafc; }
+  td { padding: 9px 11px; text-align: right; white-space: nowrap; }
+  td:nth-child(1) { text-align: center; }
+  td:nth-child(2) { text-align: left; }
+  .stock-main { font-weight: 600; color: var(--text); }
+  .stock-ind { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  .up { color: var(--up); font-weight: 600; }
+  .down { color: var(--down); font-weight: 600; }
+  .flat { color: var(--muted); }
+  .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 0.72rem; font-weight: 600;
+  }
+  .b-top30 { background: var(--accent-bg); color: var(--accent); border: 1px solid #bfdbfe; }
+  .b-sub { background: #f1f5f9; color: var(--muted); border: 1px solid #e2e8f0; }
+  .b-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid #fde68a; }
+  .b-streak-buy { background: var(--up-bg); color: var(--up); }
+  .b-streak-sell { background: var(--down-bg); color: var(--down); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>台股上市量價營收與籌碼策略儀表板</h1>
+      <div class="subtitle">成交金額排行 × 單月營收創歷史新高 × 外資期現貨與投信認養追蹤</div>
+    </div>
+    <div class="meta-pills">
+      <span class="pill">交易日：<strong>2026-11-30</strong></span>
+      <span class="pill">營收月份：<strong>2026-10</strong></span>
+      <span class="pill">上市普通股：<strong>1090 檔</strong></span>
+    </div>
+  </header>
+
+  <div class="quarter-banner" id="quarterBanner"></div>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <div class="panel-title">
+        <span>產業別統計圖（前 20 策略名單）</span>
+        <small>點擊產業列可篩選下方表格</small>
+      </div>
+      <div class="ind-list" id="industryChart"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>大盤法人籌碼與外資台指期空單</span>
+        <small>觀察外資期現貨同步轉向與投信連續買超</small>
+      </div>
+      <div class="macro-grid" id="macroGrid"></div>
+      <div class="sync-box" id="syncBox"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="top20">營收創歷史新高＋成交值前 20 名單</button>
+        <button class="tab-btn" data-tab="top30">上市成交金額前 30 大總覽</button>
+      </div>
+      <div class="filters">
+        <label class="chk-label"><input type="checkbox" id="onlyTrustBuy"> 投信連買(認養)</label>
+        <label class="chk-label"><input type="checkbox" id="onlyForeignBuy"> 外資連買</label>
+        <input type="text" id="searchBox" placeholder="搜尋代號、名稱或產業...">
+        <button class="reset-btn" id="resetFilter">重設</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-key="RankByValue">排名 ⇅</th>
+            <th data-key="Code">個股 / 產業 ⇅</th>
+            <th data-key="Close">收盤 ⇅</th>
+            <th data-key="ChangePct">漲跌 ⇅</th>
+            <th data-key="TradeValueBillion">成交額(億) ⇅</th>
+            <th data-key="RevBillion">營收(億) ⇅</th>
+            <th data-key="MoM">MoM ⇅</th>
+            <th data-key="YoY">YoY ⇅</th>
+            <th data-key="ForeignLots">外資(張) ⇅</th>
+            <th data-key="TrustLots">投信(張) ⇅</th>
+            <th data-key="TotalInstLots">三大法人 ⇅</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const TOP20_DATA = [{"Code":"2330","Name":"台積電","Industry":"半導體業","Close":2280,"Change":100,"ChangePct":4.59,"TradeValue":152485849836,"TradeValueBillion":1524.86,"RevThousand":586890319,"RevBillion":5868.9,"MoM":14.66,"YoY":59.71,"IsHistHigh":true,"RankByValue":1,"ForeignLots":3664,"ForeignStreak":1,"TrustLots":1293,"TrustStreak":4,"TotalInstLots":5102},{"Code":"8046","Name":"南電","Industry":"電子零組件業","Close":747,"Change":34,"ChangePct":4.77,"TradeValue":33296531148,"TradeValueBillion":332.97,"RevThousand":6288839,"RevBillion":62.89,"MoM":12.59,"YoY":69.67,"IsHistHigh":true,"RankByValue":3,"ForeignLots":562,"ForeignStreak":4,"TrustLots":-2398,"TrustStreak":-4,"TotalInstLots":-1700},{"Code":"2308","Name":"台達電","Industry":"電子零組件業","Close":1165,"Change":40,"ChangePct":3.56,"TradeValue":27453792385,"TradeValueBillion":274.54,"RevThousand":74666163,"RevBillion":746.66,"MoM":14.17,"YoY":30.12,"IsHistHigh":true,"RankByValue":4,"ForeignLots":-1451,"ForeignStreak":-4,"TrustLots":101,"TrustStreak":4,"TotalInstLots":-1391},{"Code":"2383","Name":"台光電","Industry":"電子零組件業","Close":3965,"Change":360,"ChangePct":9.99,"TradeValue":20290720200,"TradeValueBillion":202.91,"RevThousand":24472758,"RevBillion":244.73,"MoM":13.66,"YoY":203.08,"IsHistHigh":true,"RankByValue":6,"ForeignLots":-1755,"ForeignStreak":-4,"TrustLots":492,"TrustStreak":4,"TotalInstLots":-1217},{"Code":"2327","Name":"國巨*","Industry":"電子零組件業","Close":373,"Change":29,"ChangePct":8.43,"TradeValue":19699339530,"TradeValueBillion":196.99,"RevThousand":17597421,"RevBillion":175.97,"MoM":3.1,"YoY":55.01,"IsHistHigh":true,"RankByValue":8,"ForeignLots":3672,"ForeignStreak":1,"TrustLots":-1210,"TrustStreak":-4,"TotalInstLots":2645},{"Code":"3037","Name":"欣興","Industry":"電子零組件業","Close":710,"Change":64,"ChangePct":9.91,"TradeValue":18902357728,"TradeValueBillion":189.02,"RevThousand":18986087,"RevBillion":189.86,"MoM":1.8,"YoY":67.62,"IsHistHigh":true,"RankByValue":9,"ForeignLots":-135,"ForeignStreak":-3,"TrustLots":479,"TrustStreak":4,"TotalInstLots":426},{"Code":"3711","Name":"日月光投控","Industry":"半導體業","Close":563,"Change":49,"ChangePct":9.53,"TradeValue":18113621080,"TradeValueBillion":181.14,"RevThousand":88615136,"RevBillion":886.15,"MoM":0.55,"YoY":47.13,"IsHistHigh":true,"RankByValue":10,"ForeignLots":-342,"ForeignStreak":-4,"TrustLots":4547,"TrustStreak":4,"TotalInstLots":3992},{"Code":"2317","Name":"鴻海","Industry":"其他電子業","Close":227.5,"Change":8.5,"ChangePct":3.88,"TradeValue":16602549257,"TradeValueBillion":166.03,"RevThousand":1305319612,"RevBillion":13053.2,"MoM":12.66,"YoY":45.73,"IsHistHigh":true,"RankByValue":11,"ForeignLots":4027,"ForeignStreak":3,"TrustLots":-615,"TrustStreak":-1,"TotalInstLots":3346},{"Code":"3189","Name":"景碩","Industry":"半導體業","Close":579,"Change":51,"ChangePct":9.66,"TradeValue":15770130335,"TradeValueBillion":157.7,"RevThousand":5367564,"RevBillion":53.68,"MoM":3.6,"YoY":49.05,"IsHistHigh":true,"RankByValue":12,"ForeignLots":1602,"ForeignStreak":2,"TrustLots":-570,"TrustStreak":-2,"TotalInstLots":1212},{"Code":"3017","Name":"奇鋐","Industry":"電腦及週邊設備業","Close":3020,"Change":215,"ChangePct":7.66,"TradeValue":15527197410,"TradeValueBillion":155.27,"RevThousand":22102758,"RevBillion":221.03,"MoM":5.16,"YoY":34.35,"IsHistHigh":true,"RankByValue":13,"ForeignLots":-489,"ForeignStreak":-2,"TrustLots":636,"TrustStreak":4,"TotalInstLots":64},{"Code":"2345","Name":"智邦","Industry":"通信網路業","Close":1620,"Change":65,"ChangePct":4.18,"TradeValue":15383469070,"TradeValueBillion":153.83,"RevThousand":44662669,"RevBillion":446.63,"MoM":10.56,"YoY":91.16,"IsHistHigh":true,"RankByValue":14,"ForeignLots":-2362,"ForeignStreak":-4,"TrustLots":1433,"TrustStreak":4,"TotalInstLots":-875},{"Code":"2408","Name":"南亞科","Industry":"半導體業","Close":338.5,"Change":30.5,"ChangePct":9.9,"TradeValue":14061047610,"TradeValueBillion":140.61,"RevThousand":46476051,"RevBillion":464.76,"MoM":3.07,"YoY":487.73,"IsHistHigh":true,"RankByValue":18,"ForeignLots":8206,"ForeignStreak":3,"TrustLots":-1466,"TrustStreak":-1,"TotalInstLots":6836},{"Code":"1802","Name":"台玻","Industry":"玻璃陶瓷","Close":62,"Change":5.6,"ChangePct":9.93,"TradeValue":12867527913,"TradeValueBillion":128.68,"RevThousand":5566018,"RevBillion":55.66,"MoM":12.04,"YoY":56.49,"IsHistHigh":true,"RankByValue":19,"ForeignLots":11697,"ForeignStreak":1,"TrustLots":-2707,"TrustStreak":-1,"TotalInstLots":10341},{"Code":"2344","Name":"華邦電","Industry":"半導體業","Close":114,"Change":10,"ChangePct":9.62,"TradeValue":11583330043,"TradeValueBillion":115.83,"RevThousand":29360613,"RevBillion":293.61,"MoM":3.94,"YoY":256.96,"IsHistHigh":true,"RankByValue":21,"ForeignLots":8166,"ForeignStreak":3,"TrustLots":-1903,"TrustStreak":-1,"TotalInstLots":5647},{"Code":"3661","Name":"世芯-KY","Industry":"半導體業","Close":3950,"Change":355,"ChangePct":9.87,"TradeValue":11068665540,"TradeValueBillion":110.69,"RevThousand":10260317,"RevBillion":102.6,"MoM":2.82,"YoY":515.81,"IsHistHigh":true,"RankByValue":23,"ForeignLots":529,"ForeignStreak":1,"TrustLots":73,"TrustStreak":1,"TotalInstLots":661},{"Code":"6213","Name":"聯茂","Industry":"電子零組件業","Close":447,"Change":31,"ChangePct":7.45,"TradeValue":10508005812,"TradeValueBillion":105.08,"RevThousand":6035899,"RevBillion":60.36,"MoM":3.63,"YoY":119.53,"IsHistHigh":true,"RankByValue":24,"ForeignLots":932,"ForeignStreak":1,"TrustLots":-1241,"TrustStreak":-1,"TotalInstLots":-90},{"Code":"3665","Name":"貿聯-KY","Industry":"其他電子業","Close":1825,"Change":145,"ChangePct":8.63,"TradeValue":8064531965,"TradeValueBillion":80.65,"RevThousand":11846162,"RevBillion":118.46,"MoM":26.94,"YoY":79.99,"IsHistHigh":true,"RankByValue":29,"ForeignLots":-775,"ForeignStreak":-4,"TrustLots":672,"TrustStreak":4,"TotalInstLots":-83},{"Code":"3443","Name":"創意","Industry":"半導體業","Close":5595,"Change":505,"ChangePct":9.92,"TradeValue":6591465660,"TradeValueBillion":65.91,"RevThousand":8433103,"RevBillion":84.33,"MoM":18.02,"YoY":126.96,"IsHistHigh":true,"RankByValue":33,"ForeignLots":-106,"ForeignStreak":-2,"TrustLots":2,"TrustStreak":1,"TotalInstLots":-142},{"Code":"4958","Name":"臻鼎-KY","Industry":"電子零組件業","Close":381,"Change":34.5,"ChangePct":9.96,"TradeValue":6440668757,"TradeValueBillion":64.41,"RevThousand":27197086,"RevBillion":271.97,"MoM":3.18,"YoY":39.99,"IsHistHigh":true,"RankByValue":34,"ForeignLots":2167,"ForeignStreak":1,"TrustLots":625,"TrustStreak":4,"TotalInstLots":2939},{"Code":"2449","Name":"京元電子","Industry":"半導體業","Close":194.5,"Change":10.5,"ChangePct":5.71,"TradeValue":6092053877,"TradeValueBillion":60.92,"RevThousand":4426339,"RevBillion":44.26,"MoM":8.72,"YoY":29.47,"IsHistHigh":true,"RankByValue":36,"ForeignLots":1568,"ForeignStreak":1,"TrustLots":154,"TrustStreak":4,"TotalInstLots":1770}];
+const TOP30_DATA = [{"Code":"2330","Name":"台積電","Industry":"半導體業","Close":2280,"Change":100,"ChangePct":4.59,"TradeValue":152485849836,"TradeValueBillion":1524.86,"RevThousand":586890319,"RevBillion":5868.9,"MoM":14.66,"YoY":59.71,"IsHistHigh":true,"RankByValue":1,"ForeignLots":3664,"ForeignStreak":1,"TrustLots":1293,"TrustStreak":4,"TotalInstLots":5102},{"Code":"2454","Name":"聯發科","Industry":"半導體業","Close":3995,"Change":315,"ChangePct":8.56,"TradeValue":55855164575,"TradeValueBillion":558.55,"RevThousand":55025656,"RevBillion":550.26,"MoM":-0.67,"YoY":5.77,"IsHistHigh":false,"RankByValue":2,"ForeignLots":1417,"ForeignStreak":1,"TrustLots":651,"TrustStreak":4,"TotalInstLots":2009},{"Code":"8046","Name":"南電","Industry":"電子零組件業","Close":747,"Change":34,"ChangePct":4.77,"TradeValue":33296531148,"TradeValueBillion":332.97,"RevThousand":6288839,"RevBillion":62.89,"MoM":12.59,"YoY":69.67,"IsHistHigh":true,"RankByValue":3,"ForeignLots":562,"ForeignStreak":4,"TrustLots":-2398,"TrustStreak":-4,"TotalInstLots":-1700},{"Code":"2308","Name":"台達電","Industry":"電子零組件業","Close":1165,"Change":40,"ChangePct":3.56,"TradeValue":27453792385,"TradeValueBillion":274.54,"RevThousand":74666163,"RevBillion":746.66,"MoM":14.17,"YoY":30.12,"IsHistHigh":true,"RankByValue":4,"ForeignLots":-1451,"ForeignStreak":-4,"TrustLots":101,"TrustStreak":4,"TotalInstLots":-1391},{"Code":"1303","Name":"南亞","Industry":"塑膠工業","Close":259,"Change":18,"ChangePct":7.47,"TradeValue":24990763145,"TradeValueBillion":249.91,"RevThousand":34942477,"RevBillion":349.42,"MoM":1.51,"YoY":64.6,"IsHistHigh":false,"RankByValue":5,"ForeignLots":1831,"ForeignStreak":1,"TrustLots":1705,"TrustStreak":4,"TotalInstLots":3947},{"Code":"2383","Name":"台光電","Industry":"電子零組件業","Close":3965,"Change":360,"ChangePct":9.99,"TradeValue":20290720200,"TradeValueBillion":202.91,"RevThousand":24472758,"RevBillion":244.73,"MoM":13.66,"YoY":203.08,"IsHistHigh":true,"RankByValue":6,"ForeignLots":-1755,"ForeignStreak":-4,"TrustLots":492,"TrustStreak":4,"TotalInstLots":-1217},{"Code":"5871","Name":"中租-KY","Industry":"其他","Close":98.5,"Change":-1.2,"ChangePct":-1.2,"TradeValue":20161530161,"TradeValueBillion":201.62,"RevThousand":8385702,"RevBillion":83.86,"MoM":2.36,"YoY":3.62,"IsHistHigh":false,"RankByValue":7,"ForeignLots":5038,"ForeignStreak":4,"TrustLots":-13318,"TrustStreak":-4,"TotalInstLots":-8175},{"Code":"2327","Name":"國巨*","Industry":"電子零組件業","Close":373,"Change":29,"ChangePct":8.43,"TradeValue":19699339530,"TradeValueBillion":196.99,"RevThousand":17597421,"RevBillion":175.97,"MoM":3.1,"YoY":55.01,"IsHistHigh":true,"RankByValue":8,"ForeignLots":3672,"ForeignStreak":1,"TrustLots":-1210,"TrustStreak":-4,"TotalInstLots":2645},{"Code":"3037","Name":"欣興","Industry":"電子零組件業","Close":710,"Change":64,"ChangePct":9.91,"TradeValue":18902357728,"TradeValueBillion":189.02,"RevThousand":18986087,"RevBillion":189.86,"MoM":1.8,"YoY":67.62,"IsHistHigh":true,"RankByValue":9,"ForeignLots":-135,"ForeignStreak":-3,"TrustLots":479,"TrustStreak":4,"TotalInstLots":426},{"Code":"3711","Name":"日月光投控","Industry":"半導體業","Close":563,"Change":49,"ChangePct":9.53,"TradeValue":18113621080,"TradeValueBillion":181.14,"RevThousand":88615136,"RevBillion":886.15,"MoM":0.55,"YoY":47.13,"IsHistHigh":true,"RankByValue":10,"ForeignLots":-342,"ForeignStreak":-4,"TrustLots":4547,"TrustStreak":4,"TotalInstLots":3992},{"Code":"2317","Name":"鴻海","Industry":"其他電子業","Close":227.5,"Change":8.5,"ChangePct":3.88,"TradeValue":16602549257,"TradeValueBillion":166.03,"RevThousand":1305319612,"RevBillion":13053.2,"MoM":12.66,"YoY":45.73,"IsHistHigh":true,"RankByValue":11,"ForeignLots":4027,"ForeignStreak":3,"TrustLots":-615,"TrustStreak":-1,"TotalInstLots":3346},{"Code":"3189","Name":"景碩","Industry":"半導體業","Close":579,"Change":51,"ChangePct":9.66,"TradeValue":15770130335,"TradeValueBillion":157.7,"RevThousand":5367564,"RevBillion":53.68,"MoM":3.6,"YoY":49.05,"IsHistHigh":true,"RankByValue":12,"ForeignLots":1602,"ForeignStreak":2,"TrustLots":-570,"TrustStreak":-2,"TotalInstLots":1212},{"Code":"3017","Name":"奇鋐","Industry":"電腦及週邊設備業","Close":3020,"Change":215,"ChangePct":7.66,"TradeValue":15527197410,"TradeValueBillion":155.27,"RevThousand":22102758,"RevBillion":221.03,"MoM":5.16,"YoY":34.35,"IsHistHigh":true,"RankByValue":13,"ForeignLots":-489,"ForeignStreak":-2,"TrustLots":636,"TrustStreak":4,"TotalInstLots":64},{"Code":"2345","Name":"智邦","Industry":"通信網路業","Close":1620,"Change":65,"ChangePct":4.18,"TradeValue":15383469070,"TradeValueBillion":153.83,"RevThousand":44662669,"RevBillion":446.63,"MoM":10.56,"YoY":91.16,"IsHistHigh":true,"RankByValue":14,"ForeignLots":-2362,"ForeignStreak":-4,"TrustLots":1433,"TrustStreak":4,"TotalInstLots":-875},{"Code":"2303","Name":"聯電","Industry":"半導體業","Close":91.6,"Change":4.1,"ChangePct":4.69,"TradeValue":14914507407,"TradeValueBillion":149.15,"RevThousand":25197532,"RevBillion":251.98,"MoM":-0.6,"YoY":18.33,"IsHistHigh":false,"RankByValue":15,"ForeignLots":12242,"ForeignStreak":1,"TrustLots":19146,"TrustStreak":4,"TotalInstLots":32013},{"Code":"3533","Name":"嘉澤","Industry":"電子零組件業","Close":1575,"Change":15,"ChangePct":0.96,"TradeValue":14162550880,"TradeValueBillion":141.63,"RevThousand":3196358,"RevBillion":31.96,"MoM":-4.78,"YoY":12.46,"IsHistHigh":false,"RankByValue":16,"ForeignLots":-108,"ForeignStreak":-1,"TrustLots":-2,"TrustStreak":-1,"TotalInstLots":-97},{"Code":"2368","Name":"金像電","Industry":"電子零組件業","Close":1020,"Change":91,"ChangePct":9.8,"TradeValue":14122964166,"TradeValueBillion":141.23,"RevThousand":9912991,"RevBillion":99.13,"MoM":6.36,"YoY":76.18,"IsHistHigh":false,"RankByValue":17,"ForeignLots":79,"ForeignStreak":1,"TrustLots":457,"TrustStreak":4,"TotalInstLots":733},{"Code":"2408","Name":"南亞科","Industry":"半導體業","Close":338.5,"Change":30.5,"ChangePct":9.9,"TradeValue":14061047610,"TradeValueBillion":140.61,"RevThousand":46476051,"RevBillion":464.76,"MoM":3.07,"YoY":487.73,"IsHistHigh":true,"RankByValue":18,"ForeignLots":8206,"ForeignStreak":3,"TrustLots":-1466,"TrustStreak":-1,"TotalInstLots":6836},{"Code":"1802","Name":"台玻","Industry":"玻璃陶瓷","Close":62,"Change":5.6,"ChangePct":9.93,"TradeValue":12867527913,"TradeValueBillion":128.68,"RevThousand":5566018,"RevBillion":55.66,"MoM":12.04,"YoY":56.49,"IsHistHigh":true,"RankByValue":19,"ForeignLots":11697,"ForeignStreak":1,"TrustLots":-2707,"TrustStreak":-1,"TotalInstLots":10341},{"Code":"6669","Name":"緯穎","Industry":"電腦及週邊設備業","Close":1735,"Change":65,"ChangePct":3.89,"TradeValue":11826861545,"TradeValueBillion":118.27,"RevThousand":165131828,"RevBillion":1651.32,"MoM":-4.34,"YoY":80.94,"IsHistHigh":false,"RankByValue":20,"ForeignLots":-1017,"ForeignStreak":-4,"TrustLots":598,"TrustStreak":4,"TotalInstLots":-469},{"Code":"2344","Name":"華邦電","Industry":"半導體業","Close":114,"Change":10,"ChangePct":9.62,"TradeValue":11583330043,"TradeValueBillion":115.83,"RevThousand":29360613,"RevBillion":293.61,"MoM":3.94,"YoY":256.96,"IsHistHigh":true,"RankByValue":21,"ForeignLots":8166,"ForeignStreak":3,"TrustLots":-1903,"TrustStreak":-1,"TotalInstLots":5647},{"Code":"3008","Name":"大立光","Industry":"光電業","Close":4590,"Change":355,"ChangePct":8.38,"TradeValue":11218987300,"TradeValueBillion":112.19,"RevThousand":5845633,"RevBillion":58.46,"MoM":1.15,"YoY":-7.05,"IsHistHigh":false,"RankByValue":22,"ForeignLots":-28,"ForeignStreak":-1,"TrustLots":-107,"TrustStreak":-1,"TotalInstLots":-83},{"Code":"3661","Name":"世芯-KY","Industry":"半導體業","Close":3950,"Change":355,"ChangePct":9.87,"TradeValue":11068665540,"TradeValueBillion":110.69,"RevThousand":10260317,"RevBillion":102.6,"MoM":2.82,"YoY":515.81,"IsHistHigh":true,"RankByValue":23,"ForeignLots":529,"ForeignStreak":1,"TrustLots":73,"TrustStreak":1,"TotalInstLots":661},{"Code":"6213","Name":"聯茂","Industry":"電子零組件業","Close":447,"Change":31,"ChangePct":7.45,"TradeValue":10508005812,"TradeValueBillion":105.08,"RevThousand":6035899,"RevBillion":60.36,"MoM":3.63,"YoY":119.53,"IsHistHigh":true,"RankByValue":24,"ForeignLots":932,"ForeignStreak":1,"TrustLots":-1241,"TrustStreak":-1,"TotalInstLots":-90},{"Code":"2412","Name":"中華電","Industry":"通信網路業","Close":165,"Change":-0.5,"ChangePct":-0.3,"TradeValue":10428582955,"TradeValueBillion":104.29,"RevThousand":23747731,"RevBillion":237.48,"MoM":-2.67,"YoY":13.45,"IsHistHigh":false,"RankByValue":25,"ForeignLots":-9926,"ForeignStreak":-4,"TrustLots":21112,"TrustStreak":4,"TotalInstLots":11252},{"Code":"2603","Name":"長榮","Industry":"航運業","Close":254.5,"Change":5.5,"ChangePct":2.21,"TradeValue":9938324436,"TradeValueBillion":99.38,"RevThousand":53603471,"RevBillion":536.03,"MoM":7.83,"YoY":96.13,"IsHistHigh":false,"RankByValue":26,"ForeignLots":20911,"ForeignStreak":4,"TrustLots":-20320,"TrustStreak":-4,"TotalInstLots":752},{"Code":"6285","Name":"啟碁","Industry":"通信網路業","Close":216,"Change":15,"ChangePct":7.46,"TradeValue":9140930989,"TradeValueBillion":91.41,"RevThousand":16858476,"RevBillion":168.58,"MoM":4.85,"YoY":77.78,"IsHistHigh":false,"RankByValue":27,"ForeignLots":-3757,"ForeignStreak":-2,"TrustLots":3688,"TrustStreak":4,"TotalInstLots":-233},{"Code":"2882","Name":"國泰金","Industry":"金融保險業","Close":104.5,"Change":2.5,"ChangePct":2.45,"TradeValue":8780692975,"TradeValueBillion":87.81,"RevThousand":22930456,"RevBillion":229.3,"MoM":12.38,"YoY":-61.4,"IsHistHigh":false,"RankByValue":28,"ForeignLots":24854,"ForeignStreak":4,"TrustLots":-24672,"TrustStreak":-4,"TotalInstLots":-138},{"Code":"3665","Name":"貿聯-KY","Industry":"其他電子業","Close":1825,"Change":145,"ChangePct":8.63,"TradeValue":8064531965,"TradeValueBillion":80.65,"RevThousand":11846162,"RevBillion":118.46,"MoM":26.94,"YoY":79.99,"IsHistHigh":true,"RankByValue":29,"ForeignLots":-775,"ForeignStreak":-4,"TrustLots":672,"TrustStreak":4,"TotalInstLots":-83},{"Code":"2891","Name":"中信金","Industry":"金融保險業","Close":68.8,"Change":-0.1,"ChangePct":-0.15,"TradeValue":7133349974,"TradeValueBillion":71.33,"RevThousand":17632633,"RevBillion":176.33,"MoM":-17.34,"YoY":-35.41,"IsHistHigh":false,"RankByValue":30,"ForeignLots":14796,"ForeignStreak":3,"TrustLots":-25158,"TrustStreak":-4,"TotalInstLots":-10031}];
+const STRICT_COUNT = 17;
+const MACRO = {"foreign_billion":342.55,"foreign_streak":1,"trust_billion":124.37,"trust_streak":4,"dealer_billion":69.93,"total_billion":536.85,"tx_net_oi":-109983,"tx_change":-2480,"tx_date":"2026-11-30","sync_signal":"期現分歧（現貨買超，但期貨空單增加）","quarter_note":"目前非季底月（下一次季底作帳／結帳觀察月為 12 月）。","is_quarter_warn":false};
+
+let activeTab = "top20";
+let selectedIndustry = null;
+let sortKey = "RankByValue";
+let sortAsc = true;
+
+function fmtPct(v) {
+  const n = Number(v);
+  return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+}
+function fmtSigned(v, unit = "") {
+  const n = Number(v);
+  return (n > 0 ? "+" : "") + n.toLocaleString() + unit;
+}
+function fmtStreak(s) {
+  if (s > 0) return `<span class="badge b-streak-buy">連買${s}日</span>`;
+  if (s < 0) return `<span class="badge b-streak-sell">連賣${Math.abs(s)}日</span>`;
+  return "";
+}
+
+function renderHeaderPanels() {
+  const qb = document.getElementById("quarterBanner");
+  qb.textContent = MACRO.quarter_note;
+  if (MACRO.is_quarter_warn) qb.classList.add("warn");
+
+  const avgChg = TOP20_DATA.reduce((a, b) => a + Number(b.ChangePct), 0) / (TOP20_DATA.length || 1);
+  const trustAdoptCnt = TOP20_DATA.filter(x => Number(x.TrustStreak) >= 2).length;
+  const fStreakTxt = MACRO.foreign_streak > 0 ? `連買 ${MACRO.foreign_streak} 日` : (MACRO.foreign_streak < 0 ? `連賣 ${Math.abs(MACRO.foreign_streak)} 日` : "持平");
+  const tStreakTxt = MACRO.trust_streak > 0 ? `連買 ${MACRO.trust_streak} 日` : (MACRO.trust_streak < 0 ? `連賣 ${Math.abs(MACRO.trust_streak)} 日` : "持平");
+
+  const kpis = [
+    { label: "前30大 ∩ 營收創歷史新高", val: `${STRICT_COUNT} / 30 檔`, sub: "嚴格交集達標家數", cls: "up" },
+    { label: "前 20 策略名單平均漲跌", val: fmtPct(avgChg), sub: "以成交值前20檔歷史新高股計算", cls: avgChg >= 0 ? "up" : "down" },
+    { label: "外資台指期淨部位", val: `${Number(MACRO.tx_net_oi).toLocaleString()} 口`, sub: `單日變動 ${fmtSigned(MACRO.tx_change, " 口")}（${MACRO.tx_date}）`, cls: MACRO.tx_net_oi < 0 ? "down" : "up" },
+    { label: "投信認養（連買 ≥ 2 日）", val: `${trustAdoptCnt} 檔`, sub: "前 20 策略名單中投信連續買超", cls: "" }
+  ];
+  document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+    <div class="kpi-card">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-val ${k.cls}">${k.val}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join("");
+
+  const boxes = [
+    { lbl: "外資現貨買賣超", val: `${fmtSigned(MACRO.foreign_billion)} 億`, cls: MACRO.foreign_billion >= 0 ? "up" : "down", sub: `連續動向：${fStreakTxt}` },
+    { lbl: "投信現貨買賣超", val: `${fmtSigned(MACRO.trust_billion)} 億`, cls: MACRO.trust_billion >= 0 ? "up" : "down", sub: `連續動向：${tStreakTxt}` },
+    { lbl: "自營商買賣超", val: `${fmtSigned(MACRO.dealer_billion)} 億`, cls: MACRO.dealer_billion >= 0 ? "up" : "down", sub: "含自行買賣與避險部位" },
+    { lbl: "三大法人現貨合計", val: `${fmtSigned(MACRO.total_billion)} 億`, cls: MACRO.total_billion >= 0 ? "up" : "down", sub: "上市大盤今日總買賣超" }
+  ];
+  document.getElementById("macroGrid").innerHTML = boxes.map(b => `
+    <div class="macro-box">
+      <div class="m-lbl">${b.lbl}</div>
+      <div class="m-val ${b.cls}">${b.val}</div>
+      <div class="m-sub">${b.sub}</div>
+    </div>
+  `).join("");
+  document.getElementById("syncBox").textContent = `外資期現貨風向：${MACRO.sync_signal}`;
+}
+
+function renderIndustryChart() {
+  const map = {};
+  TOP20_DATA.forEach(x => {
+    if (!map[x.Industry]) map[x.Industry] = { count: 0, tv: 0 };
+    map[x.Industry].count += 1;
+    map[x.Industry].tv += Number(x.TradeValueBillion);
+  });
+  const rows = Object.entries(map).sort((a,b) => b[1].tv - a[1].tv);
+  const maxTv = rows.length ? rows[0][1].tv : 1;
+
+  document.getElementById("industryChart").innerHTML = rows.map(([ind, info]) => {
+    const pct = Math.max(6, (info.tv / maxTv) * 100);
+    const active = selectedIndustry === ind ? "active" : "";
+    return `
+      <div class="ind-row ${active}" onclick="toggleIndustry('${ind}')">
+        <div class="ind-name" title="${ind}">${ind}</div>
+        <div class="ind-bar-wrap"><div class="ind-bar" style="width:${pct.toFixed(1)}%"></div></div>
+        <div class="ind-stat">${info.count} 檔 · ${info.tv.toFixed(0)} 億</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleIndustry(ind) {
+  selectedIndustry = (selectedIndustry === ind) ? null : ind;
+  renderIndustryChart();
+  renderTable();
+}
+
+function renderTable() {
+  const onlyTrust = document.getElementById("onlyTrustBuy").checked;
+  const onlyForeign = document.getElementById("onlyForeignBuy").checked;
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+
+  let data = (activeTab === "top20" ? TOP20_DATA : TOP30_DATA).slice();
+
+  if (selectedIndustry) data = data.filter(x => x.Industry === selectedIndustry);
+  if (onlyTrust) data = data.filter(x => Number(x.TrustStreak) >= 2);
+  if (onlyForeign) data = data.filter(x => Number(x.ForeignStreak) >= 2);
+  if (q) {
+    data = data.filter(x =>
+      x.Code.toLowerCase().includes(q) ||
+      x.Name.toLowerCase().includes(q) ||
+      x.Industry.toLowerCase().includes(q)
+    );
+  }
+
+  data.sort((a, b) => {
+    const va = a[sortKey], vb = b[sortKey];
+    if (typeof va === "number" && typeof vb === "number") return sortAsc ? va - vb : vb - va;
+    return sortAsc ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+  });
+
+  const tbody = document.getElementById("tableBody");
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">沒有符合目前篩選條件的個股</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map(x => {
+    const chg = Number(x.ChangePct);
+    const chgCls = chg > 0 ? "up" : (chg < 0 ? "down" : "flat");
+    const fCls = x.ForeignLots > 0 ? "up" : (x.ForeignLots < 0 ? "down" : "flat");
+    const tCls = x.TrustLots > 0 ? "up" : (x.TrustLots < 0 ? "down" : "flat");
+    const allCls = x.TotalInstLots > 0 ? "up" : (x.TotalInstLots < 0 ? "down" : "flat");
+
+    const rankBadge = x.RankByValue <= 30
+      ? `<span class="badge b-top30">前30</span>`
+      : `<span class="badge b-sub">遞補</span>`;
+    const highBadge = (activeTab === "top30" && x.IsHistHigh)
+      ? ` <span class="badge b-gold">新高</span>` : "";
+
+    return `
+      <tr>
+        <td>${x.RankByValue} ${rankBadge}</td>
+        <td>
+          <div class="stock-main">${x.Code} ${x.Name}${highBadge}</div>
+          <div class="stock-ind">${x.Industry}</div>
+        </td>
+        <td>${Number(x.Close).toFixed(2)}</td>
+        <td class="${chgCls}">${fmtPct(chg)}</td>
+        <td>${Number(x.TradeValueBillion).toFixed(2)}</td>
+        <td>${Number(x.RevBillion).toFixed(2)}</td>
+        <td class="${x.MoM >= 0 ? 'up' : 'down'}">${fmtPct(x.MoM)}</td>
+        <td class="${x.YoY >= 0 ? 'up' : 'down'}">${fmtPct(x.YoY)}</td>
+        <td><span class="${fCls}">${fmtSigned(x.ForeignLots)}</span> ${fmtStreak(x.ForeignStreak)}</td>
+        <td><span class="${tCls}">${fmtSigned(x.TrustLots)}</span> ${fmtStreak(x.TrustStreak)}</td>
+        <td class="${allCls}">${fmtSigned(x.TotalInstLots)}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    renderTable();
+  });
+});
+document.querySelectorAll("thead th[data-key]").forEach(th => {
+  th.addEventListener("click", () => {
+    const k = th.dataset.key;
+    if (sortKey === k) sortAsc = !sortAsc;
+    else { sortKey = k; sortAsc = (k === "RankByValue" || k === "Code"); }
+    renderTable();
+  });
+});
+document.getElementById("onlyTrustBuy").addEventListener("change", renderTable);
+document.getElementById("onlyForeignBuy").addEventListener("change", renderTable);
+document.getElementById("searchBox").addEventListener("input", renderTable);
+document.getElementById("resetFilter").addEventListener("click", () => {
+  selectedIndustry = null;
+  document.getElementById("searchBox").value = "";
+  document.getElementById("onlyTrustBuy").checked = false;
+  document.getElementById("onlyForeignBuy").checked = false;
+  renderIndustryChart();
+  renderTable();
+});
+
+renderHeaderPanels();
+renderIndustryChart();
+renderTable();
+</script>
+</body>
+</html>
