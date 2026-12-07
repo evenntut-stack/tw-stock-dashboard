@@ -186,6 +186,10 @@
   .b-top30 { background: var(--accent-bg); color: var(--accent); border: 1px solid #bfdbfe; }
   .b-sub { background: #f1f5f9; color: var(--muted); border: 1px solid #e2e8f0; }
   .b-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid #fde68a; }
+  .b-high-new { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; font-weight: 700; }
+  .b-high-base { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+  tr.row-high-new { background: #fffdf5; }
+  tr.row-high-new:hover { background: #fef9e7; }
   .b-new { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; font-size: 0.68rem; padding: 0px 5px; }
   .b-streak-in { background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; font-size: 0.68rem; padding: 0px 5px; }
   .b-streak-buy { background: var(--up-bg); color: var(--up); }
@@ -484,8 +488,13 @@ function renderTable() {
     const rankBadge = x.RankByValue <= 30
       ? `<span class="badge b-top30">前30</span>`
       : `<span class="badge b-sub">遞補</span>`;
-    const highBadge = (activeTab === "top30" && x.IsHistHigh)
-      ? `<span class="badge b-gold">新高</span>` : "";
+    const revM = x.RevYm && x.RevYm.includes("-") ? `${parseInt(x.RevYm.split("-")[1], 10)}月` : "";
+    const highBadge = x.IsHistHigh
+      ? (x.IsLatestRev
+          ? `<span class="badge b-high-new">🔥 ${revM}創歷史新高</span>`
+          : `<span class="badge b-high-base">★ ${revM}創歷史新高</span>`)
+      : "";
+    const rowCls = (x.IsHistHigh && x.IsLatestRev) ? ' class="row-high-new"' : "";
     const st = Number(x.StreakDays || 0);
     const streakBadge = st === 1
       ? `<span class="badge b-new">新進榜</span>`
@@ -505,7 +514,7 @@ function renderTable() {
       : (revYmLabel ? `<div class="sub-tv"><span class="badge b-rev-base">${revYmLabel}</span></div>` : "");
 
     return `
-      <tr>
+      <tr${rowCls}>
         <td>${x.RankByValue} ${rankBadge}</td>
         <td>
           <div class="stock-main">${x.Code} ${x.Name}${highBadge}${streakBadge}</div>
