@@ -500,8 +500,15 @@ function renderTable() {
   }
 
   tbody.innerHTML = data.map(x => {
-    const chg = Number(x.ChangePct);
-    const chgCls = chg > 0 ? "up" : (chg < 0 ? "down" : "flat");
+    const chg = Number(x.ChangePct || 0);
+    const hasRawChg = x.Change !== null && x.Change !== undefined && !isNaN(Number(x.Change));
+    const chgVal = hasRawChg
+      ? Number(x.Change)
+      : (chg !== 0 && (1 + chg / 100) !== 0 ? (Number(x.Close) - Number(x.Close) / (1 + chg / 100)) : 0);
+    const chgCls = (chg > 0 || chgVal > 0) ? "up" : ((chg < 0 || chgVal < 0) ? "down" : "flat");
+    const chgArrow = chgVal > 0 ? "▲ " : (chgVal < 0 ? "▼ " : "");
+    const chgValStr = `${chgVal > 0 ? "+" : ""}${chgVal.toFixed(2)}`;
+    const chgDisplay = `${chgArrow}${chgValStr} (${fmtPct(chg)})`;
     const fCls = x.ForeignLots > 0 ? "up" : (x.ForeignLots < 0 ? "down" : "flat");
     const tCls = x.TrustLots > 0 ? "up" : (x.TrustLots < 0 ? "down" : "flat");
     const allCls = x.TotalInstLots > 0 ? "up" : (x.TotalInstLots < 0 ? "down" : "flat");
@@ -543,7 +550,7 @@ function renderTable() {
         </td>
         <td>
           <div class="num-main">${Number(x.Close).toFixed(2)}</div>
-          <div class="sub-tv ${chgCls}">${fmtPct(chg)}</div>
+          <div class="sub-tv ${chgCls}">${chgDisplay}</div>
         </td>
         <td>
           <div class="num-main">${Number(x.TradeValueBillion).toFixed(2)}</div>
