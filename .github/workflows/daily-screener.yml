@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html reports/ revenue_history_cache.json institutional_cache.json prev_trade_cache.json screener_history_cache.json "歷史進榜紀錄總表.csv"
+         git add -A
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
             $d = (Get-Date).ToString("yyyy-MM-dd")
