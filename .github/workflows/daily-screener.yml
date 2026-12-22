@@ -1,0 +1,45 @@
+name: Daily TWSE Stock Screener
+
+on:
+  schedule:
+    # 台北時間週一至週五 17:00（UTC 09:00）
+    - cron: '0 9 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-dashboard:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set timezone to Taipei Standard Time
+        shell: powershell
+        run: tzutil /s "Taipei Standard Time"
+
+      - name: Run TWSE stock screener
+        shell: powershell
+        env:
+          GITHUB_ACTIONS: "true"
+        run: |
+          [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+          .\run_screener.ps1
+
+      - name: Commit and push updated dashboard & reports
+        shell: powershell
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html reports/ revenue_history_cache.json institutional_cache.json prev_trade_cache.json screener_history_cache.json "歷史進榜紀錄總表.csv"
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            $d = (Get-Date).ToString("yyyy-MM-dd")
+            git commit -m "chore: auto-update TWSE dashboard ($d)"
+            git push
+          } else {
+            Write-Host "No changes to commit."
+          }
