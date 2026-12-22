@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     TWSE Listed Stock Screener: Top 30 Trading Value + Record-High Monthly Revenue + Institutional & Futures Flows.
 .DESCRIPTION
