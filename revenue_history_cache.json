@@ -1,0 +1,474 @@
+﻿{
+    "rev_ym":  "11511",
+    "updated_at":  "2026-12-22 17:00:55",
+    "stocks":  {
+                   "3037_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  18986087,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "7769_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  5729331,
+                                        "months_checked":  28,
+                                        "source":  "finmind"
+                                    },
+                   "8046_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  6288839,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "6526_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  2353695,
+                                        "months_checked":  83,
+                                        "source":  "finmind"
+                                    },
+                   "3711_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  88615136,
+                                        "months_checked":  103,
+                                        "source":  "finmind"
+                                    },
+                   "3029_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  3487591,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2327_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  17597421,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2395_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  11335768,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3653_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  3225888,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "3026_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  1719674,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "6805_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  1650424,
+                                        "months_checked":  74,
+                                        "source":  "finmind"
+                                    },
+                   "3715_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  3226476,
+                                        "months_checked":  50,
+                                        "source":  "finmind"
+                                    },
+                   "3443_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  7145236,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "6213_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  6035899,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3661_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  10260317,
+                                        "months_checked":  184,
+                                        "source":  "finmind"
+                                    },
+                   "7765_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  352487,
+                                        "months_checked":  28,
+                                        "source":  "finmind"
+                                    },
+                   "3715_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  3787055,
+                                        "months_checked":  51,
+                                        "source":  "finmind"
+                                    },
+                   "6770_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  8027766,
+                                        "months_checked":  94,
+                                        "source":  "finmind"
+                                    },
+                   "2301_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  22257257,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2379_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  13577638,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2603_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  62799441,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2449_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  4080093,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2368_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  10383971,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2313_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  8617380,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2464_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  1386811,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2345_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  40872511,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "1303_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  37452644,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "6669_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  172620352,
+                                        "months_checked":  130,
+                                        "source":  "finmind"
+                                    },
+                   "6446_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  2836628,
+                                        "months_checked":  156,
+                                        "source":  "finmind"
+                                    },
+                   "2049_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  2850292,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2449_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  4426339,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "1303_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  37452644,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "3029_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  3918233,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3653_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  3225888,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3017_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  22102758,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "4576_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  427201,
+                                        "months_checked":  118,
+                                        "source":  "finmind"
+                                    },
+                   "2345_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  44662669,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "6672_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  1020897,
+                                        "months_checked":  106,
+                                        "source":  "finmind"
+                                    },
+                   "3443_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  8433103,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2408_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  46476051,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3037_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  18650679,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2471_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  145837,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "8046_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  6005418,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2383_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  24472758,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3189_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  5181276,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "5871_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  8892904,
+                                        "months_checked":  183,
+                                        "source":  "finmind"
+                                    },
+                   "3189_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  5367564,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2615_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  32510990,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2344_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  28248909,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2468_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  434337,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "6285_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  16912812,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "3665_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  9630165,
+                                        "months_checked":  187,
+                                        "source":  "finmind"
+                                    },
+                   "3711_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  88130084,
+                                        "months_checked":  102,
+                                        "source":  "finmind"
+                                    },
+                   "2344_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  29360613,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2308_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  67073192,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2357_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  106723044,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "3231_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  460065063,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3044_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  10647986,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "3017_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  21018128,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "4958_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  26357777,
+                                        "months_checked":  179,
+                                        "source":  "finmind"
+                                    },
+                   "2059_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  6466169,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "8996_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  1616110,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2330_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  514805337,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2382_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  423970932,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "1802_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  5566018,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "1802_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  5311638,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2492_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  6293725,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2383_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  21532230,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2408_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  45091089,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2327_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  17068153,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "3231_2026-10":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  460065063,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "6213_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  5824212,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2454_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  64183361,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2359_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  715668,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "2317_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  1158633235,
+                                        "months_checked":  202,
+                                        "source":  "finmind"
+                                    },
+                   "2355_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  2226635,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
+                   "6672_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  1172654,
+                                        "months_checked":  107,
+                                        "source":  "finmind"
+                                    },
+                   "3661_2026-10":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  9978701,
+                                        "months_checked":  183,
+                                        "source":  "finmind"
+                                    }
+               }
+}
