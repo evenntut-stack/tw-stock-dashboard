@@ -1,6 +1,6 @@
 ﻿{
     "rev_ym":  "11511",
-    "updated_at":  "2026-12-22 18:26:29",
+    "updated_at":  "2026-12-24 00:19:42",
     "stocks":  {
                    "3037_2026-11":  {
                                         "is_high":  true,
@@ -126,12 +126,6 @@
                                         "is_high":  false,
                                         "prev_max_thousand":  62799441,
                                         "months_checked":  202,
-                                        "source":  "finmind"
-                                    },
-                   "2359_2026-11":  {
-                                        "is_high":  false,
-                                        "prev_max_thousand":  715668,
-                                        "months_checked":  203,
                                         "source":  "finmind"
                                     },
                    "2449_2026-10":  {
@@ -392,6 +386,12 @@
                                         "months_checked":  203,
                                         "source":  "finmind"
                                     },
+                   "1802_2026-11":  {
+                                        "is_high":  true,
+                                        "prev_max_thousand":  5566018,
+                                        "months_checked":  203,
+                                        "source":  "finmind"
+                                    },
                    "1802_2026-10":  {
                                         "is_high":  true,
                                         "prev_max_thousand":  5311638,
@@ -440,9 +440,9 @@
                                         "months_checked":  203,
                                         "source":  "finmind"
                                     },
-                   "1802_2026-11":  {
-                                        "is_high":  true,
-                                        "prev_max_thousand":  5566018,
+                   "2359_2026-11":  {
+                                        "is_high":  false,
+                                        "prev_max_thousand":  715668,
                                         "months_checked":  203,
                                         "source":  "finmind"
                                     },
